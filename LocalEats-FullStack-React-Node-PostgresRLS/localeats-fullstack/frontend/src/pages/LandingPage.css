@@ -1,0 +1,124 @@
+.landing-page {
+  min-height: 100vh;
+  background-color: #160604;
+  color: #FFFFFF;
+}
+.landing-hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: radial-gradient(circle at 72% 52%, #5c1911 0%, #2b0906 52%, #170403 100%);
+  overflow: hidden;
+}
+.landing-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(22, 4, 3, 0.92) 0%, rgba(35, 7, 5, 0.78) 52%, rgba(20, 4, 3, 0.35) 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+.landing-nav {
+  position: relative;
+  z-index: 3;
+  max-width: 1280px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 28px 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.landing-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  font-size: 0.96rem;
+  font-weight: 500;
+}
+.nav-btn-login {
+  padding: 9px 22px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  color: #FFFFFF;
+  font-weight: 600;
+}
+.nav-btn-signup {
+  padding: 10px 22px;
+  border-radius: 10px;
+  background-color: #D92323;
+  color: #FFFFFF;
+  font-weight: 600;
+}
+.landing-content {
+  position: relative;
+  z-index: 2;
+  max-width: 1280px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 24px 48px 40px;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+  gap: 36px;
+}
+.landing-copy h1 {
+  font-size: clamp(2.5rem, 4.4vw, 3.85rem);
+  font-weight: 800;
+  line-height: 1.12;
+  margin-bottom: 20px;
+}
+.landing-copy .text-highlight {
+  color: #EF3333;
+}
+.landing-subtitle {
+  font-size: 1.15rem;
+  color: rgba(255, 255, 255, 0.86);
+  max-width: 490px;
+  margin-bottom: 34px;
+}
+.landing-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background-color: #D92323;
+  color: #FFFFFF;
+  font-weight: 600;
+  font-size: 1.05rem;
+  padding: 15px 30px;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(217, 35, 35, 0.38);
+}
+.landing-food-showcase img {
+  width: 100%;
+  max-width: 500px;
+  border-radius: 22px;
+  box-shadow: 0 24px 54px rgba(0, 0, 0, 0.65);
+}
+.landing-features-bar {
+  position: relative;
+  z-index: 3;
+  max-width: 1280px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 26px 48px 34px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+.feature-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  border-right: 1px solid rgba(255, 255, 255, 0.16);
+}
+.feature-item:last-child {
+  border-right: none;
+}
+@media (max-width: 960px) {
+  .landing-content { grid-template-columns: 1fr; }
+  .landing-features-bar { grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  .feature-item { border-right: none; }
+}

@@ -1,0 +1,48 @@
+version: '3.9'
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: localeats-postgres
+    environment:
+      POSTGRES_DB: localeats
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres_admin_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./backend/db/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql
+      - ./backend/db/seed.sql:/docker-entrypoint-initdb.d/02-seed.sql
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d localeats"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build: ./backend
+    container_name: localeats-backend
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      PORT: 5000
+      DATABASE_URL: postgres://localeats_app:localeats_pass@postgres:5432/localeats
+      JWT_SECRET: localeats-super-secret-jwt-key-change-in-production
+      CLIENT_ORIGIN: http://localhost:3000
+    ports:
+      - "5000:5000"
+
+  frontend:
+    build: ./frontend
+    container_name: localeats-frontend
+    depends_on:
+      - backend
+    environment:
+      VITE_API_URL: http://localhost:5000/api
+    ports:
+      - "3000:3000"
+
+volumes:
+  pgdata:
